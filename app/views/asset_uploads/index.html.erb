@@ -1,0 +1,28 @@
+<h1>Your Uploads</h1>
+
+<%= link_to "Upload a new asset", new_asset_upload_path %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Status</th>
+      <th>Google Asset</th>
+      <th>Error</th>
+      <th>Uploaded At</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @asset_uploads.each do |upload| %>
+      <tr>
+        <td><%= upload.name %></td>
+        <td><%= upload.asset_type.titleize %></td>
+        <td><%= upload.status.titleize %></td>
+        <td><%= upload.google_asset_resource_name.presence || "—" %></td>
+        <td><%= upload.error_message.presence || "—" %></td>
+        <td><%= upload.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

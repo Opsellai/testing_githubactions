@@ -1,0 +1,22 @@
+<h1>Upload Asset</h1>
+
+<%= form_with model: @asset_upload, url: asset_uploads_path, method: :post, local: true, multipart: true do |form| %>
+  <div>
+    <%= form.label :asset_type, "Asset type" %><br>
+    <%= form.select :asset_type, AssetUpload.asset_types.keys.map { |type| [type.titleize, type] }, prompt: "Select asset type" %>
+  </div>
+
+  <div>
+    <%= form.label :file, "File" %><br>
+    <%= form.file_field :file, accept: "text/plain,image/*,video/*" %>
+  </div>
+
+  <div>
+    <%= label_tag :google_customer_id, "Google Ads customer ID" %><br>
+    <%= text_field_tag :google_customer_id, current_user.google_customer_id, placeholder: "Optional if configured already" %>
+  </div>
+
+  <div>
+    <%= form.submit "Upload and publish" %>
+  </div>
+<% end %>

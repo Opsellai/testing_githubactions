@@ -1,0 +1,72 @@
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      
+      <% if flash[:alert] %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <%= flash[:alert] %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+      
+      <div class="text-center mb-5">
+        <h2>Welcome to AdAutomation! 🚀</h2>
+        <p class="text-muted">Choose how you want to connect your Google Ads account.</p>
+      </div>
+
+      <div class="card mb-4 shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">1. Link Existing Client Account</h4>
+        </div>
+        <div class="card-body">
+          <p class="mb-3">We detected you might already have a Google Ads footprint. Enter your 10-digit Client ID below to connect it directly.</p>
+          <%= form_tag onboarding_link_account_path, method: :post do %>
+            <div class="mb-3">
+              <%= label_tag :client_id, "Google Ads Client ID", class: "form-label fw-bold" %>
+              <%= text_field_tag :client_id, nil, class: "form-control form-control-lg", placeholder: "XXX-XXX-XXXX", maxlength: 12, required: true %>
+              <div class="form-text">Enter the standard account ID where your campaigns run.</div>
+            </div>
+            <%= submit_tag "Link My Account", class: "btn btn-primary w-100 fw-bold" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="card mb-4 shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">2. Create New Account (Under Your Manager)</h4>
+        </div>
+        <div class="card-body">
+          <p class="mb-3">Have your own Manager Account (MCC)? Enter your MCC ID, and we will build a fresh Client Account inside it for you.</p>
+          <%= form_tag onboarding_create_under_user_path, method: :post do %>
+            <div class="mb-3">
+              <%= label_tag :manager_id, "Your Manager (MCC) ID", class: "form-label fw-bold" %>
+              <%= text_field_tag :manager_id, nil, class: "form-control form-control-lg", placeholder: "XXX-XXX-XXXX", maxlength: 12, required: true %>
+            </div>
+            <%= submit_tag "Create in My MCC", class: "btn btn-success w-100 fw-bold" %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-dark">
+        <div class="card-header bg-dark text-white">
+          <h4 class="mb-0">3. Create Fresh Account (Managed by Us)</h4>
+        </div>
+        <div class="card-body">
+          <p class="mb-3">Completely new to Google Ads? Let us create and manage a brand-new account for you under our platform's umbrella.</p>
+          
+          <div class="alert alert-secondary mb-4">
+            <ul class="mb-0">
+              <li><strong>Currency:</strong> INR (Indian Rupees)</li>
+              <li><strong>Timezone:</strong> Asia/Kolkata</li>
+            </ul>
+          </div>
+
+          <%= form_tag onboarding_create_under_mcc_path, method: :post do %>
+            <%= submit_tag "Create Fresh Account", class: "btn btn-dark btn-lg w-100 fw-bold" %>
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

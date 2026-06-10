@@ -1,0 +1,58 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-12">
+      <h1 class="mb-4">Google Ads Dashboard</h1>
+
+      <div class="card mb-4 border-success">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0 d-flex align-items-center">
+            ✅ Active Google Ads Connection
+          </h5>
+        </div>
+        <div class="card-body text-center py-5">
+          <p class="text-muted text-uppercase fw-bold mb-1">Operating Customer ID</p>
+          <h2 class="display-6 text-success mb-3"><%= current_user.google_customer_id %></h2>
+          <p class="lead">Your account is successfully linked and ready for automated campaigns!</p>
+        </div>
+      </div>
+
+      <% if @client_ids.present? && @client_ids.any? %>
+        <div class="card mb-4">
+          <div class="card-header bg-light">
+            <h6 class="mb-0 text-muted">Other Available Accounts Detected</h6>
+          </div>
+          <ul class="list-group list-group-flush">
+            <% @client_ids.each do |cid| %>
+              <% next if cid.to_s == current_user.google_customer_id.to_s %>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <%= cid %>
+                <span class="badge bg-secondary rounded-pill">Standby</span>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-light border-0 pt-4 pb-0">
+          <h5 class="mb-0">System Information</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-borderless mb-0">
+            <tbody>
+              <tr>
+                <th scope="row" class="ps-0" style="width: 150px;">Email:</th>
+                <td><%= current_user.email %></td>
+              </tr>
+              <tr>
+                <th scope="row" class="ps-0">Last Synced:</th>
+                <td><%= current_user.updated_at.strftime("%d %b %Y at %I:%M %p") %></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
