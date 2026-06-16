@@ -19,7 +19,7 @@ gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"
 
 # Google Ads API v25 (v24 was sunset May 28, 2026, v26 has broken endpoint mapping)
-gem 'google-ads-googleads', '~> 41.0'
+gem 'google-ads-googleads', '~> 41.1'
 
 # Environment variables
 gem "dotenv-rails", groups: [:development, :test]
